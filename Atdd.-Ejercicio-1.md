@@ -236,6 +236,91 @@ public class SettingsResource {
 4. Para el servidor antiguo Ctrl-C
 5. `mvn clean package`
 6. `java -jar ./target/ari-0.1.0.jar`
+7. `cd acceptance-tests`
+8. `mvn clean test`
+
+Resultado:
+
+```
+Results :
+
+Tests run: 280, Failures: 0, Errors: 0, Skipped: 1
+
+[INFO] 
+[INFO] --- maven-jar-plugin:2.6:jar (default-jar) @ ari ---
+[INFO] Building jar: /Users/raimundoalegriallorente/Documents/workspace/microservices-101/target/ari-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:1.4.3.RELEASE:repackage (default) @ ari ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 10.541 s
+[INFO] Finished at: 2017-11-05T16:36:13+01:00
+[INFO] Final Memory: 34M/381M
+[INFO] ------------------------------------------------------------------------
+
+```
+### Implementa el paso Then de la prueba
+
+1. Crea un fichero `WhenCustomerEditsHisSettings.java` en el directorio `acceptance-test/src/test/java/stepdefinitions/customers`
+2. En el fichero `ThenCustomerHasUpdatedSettings.java` añade el siguiente código.
+ 
+```
+package stepdefinitions.customers;
+
+import cucumber.api.java.en.And;
+import io.ari.RestClient;
+import io.ari.RestJsonReader;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.ContextConfiguration;
+
+import javax.ws.rs.core.Response;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+@ContextConfiguration("classpath:cucumber.xml")
+
+public class ThenCustomerHasUpdatedSettings {
+
+	@And("^the customer \"([^\"]*)\" has his notifications updated to$")
+	public void the_customer_has_his_settings_updated_to(String customerIdCard, List<Map<String, Object>> expectedData) {
+		Map<String, Object> expectedSettings = expectedData.stream().findFirst().get();
+
+		String customerId = customersRegistry.getCustomerId(customerIdCard);
+		Map<String, Object> headers = new HashMap<>();
+		headers.put("x-customer-id", customerId);
+
+		Response response = requestSender.get("me", headers);
+
+		Map<String, Object> customer = restJsonReader.read(response);
+
+		Map<String, Object> settings = (Map<String, Object>) customer.get("settings");
+
+		assertTrue("The settings must have a notifications map", settings.containsKey("notifications"));
+
+		Map<String, Object> returnedSettings = (Map<String, Object>) customer.get("settings");
+		Map<String, Object> notifications = (Map<String, Object>) returnedSettings.get("notifications");
+
+		notifications.forEach((key, value) -> {
+			assertTrue("The settings must have a " + key, expectedSettings.containsKey(key));
+			assertEquals("The settings " + key + " must be the expected.", value, expectedSettings.get(key));
+		});
+	}
+
+	@Autowired
+	private RestClient requestSender;
+
+	@Autowired
+	private RestJsonReader restJsonReader;
+
+	@Autowired
+	private CustomersRegistry customersRegistry;
+}
+```
 7. `mvn clean test`
 
 Resultado:
@@ -259,4 +344,3 @@ Tests run: 280, Failures: 0, Errors: 0, Skipped: 1
 [INFO] ------------------------------------------------------------------------
 
 ```
-
