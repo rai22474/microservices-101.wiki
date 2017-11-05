@@ -233,4 +233,29 @@ public class SettingsResource {
 }
 ```
 
-### Implementa el ...
+4. `mvn clean package``
+5. `java -jar ./target/ari-0.1.0.jar´
+6. `mvn clean test`
+
+Resultado:
+
+```
+Results :
+
+Tests run: 280, Failures: 0, Errors: 0, Skipped: 1
+
+[INFO] 
+[INFO] --- maven-jar-plugin:2.6:jar (default-jar) @ ari ---
+[INFO] Building jar: /Users/raimundoalegriallorente/Documents/workspace/microservices-101/target/ari-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:1.4.3.RELEASE:repackage (default) @ ari ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 10.541 s
+[INFO] Finished at: 2017-11-05T16:36:13+01:00
+[INFO] Final Memory: 34M/381M
+[INFO] ------------------------------------------------------------------------
+
+```
+
