@@ -130,9 +130,67 @@ Resultado:
 En el paso anterior hemos observado que hay dos pasos que no están implementados para completar la característica:
 
 1. Crea un fichero `WhenCustomerEditsHisSettings.java` en el directorio `acceptance-test/src/test/java/stepdefinitions/customers`
-2. En el fichero `WhenCustomerEditsHisSettings.java` añade el siguiente código:
-   
+2. En el fichero `WhenCustomerEditsHisSettings.java` añade el siguiente código.
+
+```
     package stepdefinitions.customers;    
     import cucumber.api.java.en.When;
- 
+    import io.ari.CucumberContext;
+    import io.ari.RestClient;
+    import io.ari.RestJsonReader;
+    import jersey.repackaged.com.google.common.collect.ImmutableMap;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.test.context.ContextConfiguration;    
+    import javax.ws.rs.core.Response;
+    import java.util.List;
+    import java.util.Map;
     
+    @ContextConfiguration("classpath:cucumber.xml")
+    public class WhenCustomerEditsHisSettings {
+        @When("^the customer \"([^\"]*)\" updates his notifications to:$")
+        public void the_customer_updates_his_settings_to(String customerIdCard, 
+                                                         List<Map<String, Object>> updatedData) {
+            Map<String, Object> notifications = updatedData.stream().findFirst().get();
+            Map<String, Object> settings = ImmutableMap.of("notifications", notifications);
+            String customerId = customersRegistry.getCustomerId(customerIdCard);
+            Response settingsResponse = restClient.put("settings", 
+                                                       settings, 
+                                                       ImmutableMap.of("x-customer-id", customerId));
+
+            cucumberContext.publishValue("response", settingsResponse);
+            cucumberContext.publishValue("responseEntity", restJsonReader.read(settingsResponse));
+	}
+
+        @Autowired
+        private CucumberContext cucumberContext;
+
+        @Autowired
+        private CustomersRegistry customersRegistry;
+
+        @Autowired
+        private RestClient restClient;
+
+        @Autowired
+        private RestJsonReader restJsonReader;
+    }
+``` 
+    
+Resultado:
+
+```
+Results :
+
+Failed tests:   Then the response must be "NO_CONTENT"(Scenario: a customer updates his notifications settings): The response status must be the expected expected:<204> but was:<404>
+  Scenario: a customer updates his notifications settings: The response status must be the expected expected:<204> but was:<404>
+
+Tests run: 784, Failures: 2, Errors: 0, Skipped: 17
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 15.439 s
+[INFO] Finished at: 2017-11-05T16:17:55+01:00
+[INFO] Final Memory: 24M/317M
+...
+
+```
