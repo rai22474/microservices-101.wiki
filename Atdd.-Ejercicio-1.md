@@ -125,3 +125,14 @@ Resultado:
     [INFO] Final Memory: 21M/306M
     [INFO] ------------------------------------------------------------------------
 
+### Implementa la nueva feature en el proyecto
+
+En el paso anterior hemos observado que hay dos pasos que no están implementados para completar la característica:
+
+1. Crea un fichero `WhenCustomerEditsHisSettings.java` en el directorio `acceptance-test/src/test/java/stepdefinitions/customers`
+2. En el fichero `WhenCustomerEditsHisSettings.java` añade el siguiente código:
+   
+    package stepdefinitions.customers;    
+    import cucumber.api.java.en.When;
+ 
+    
