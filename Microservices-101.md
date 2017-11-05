@@ -1,5 +1,3 @@
-# Microservices 101
-
 El objetivo de este learning path es recorrer de una forma práctica algunos los aspectos de los aspectos más relevantes que influyen tener éxito a la hora de desarrollar una arquitectura de microservicios.
 
 Este curso amplía [Herding microservices](https://www.youtube.com/playlist?list=PLfAoTEAPazb4eJflljcW8_Ld2Eclx7hOh), que fue impartido en [Campus Madrid](https://www.campus.co/madrid/es).
