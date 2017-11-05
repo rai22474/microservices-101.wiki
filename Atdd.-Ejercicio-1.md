@@ -66,7 +66,7 @@ Resultado:
 
 ## Segunda parte: Añadir una nueva característica al proyecto
 
-Después de una reunión de planificación, el product owner del proyecto y el equipo han consensuado que se desea añadir a la aplicación una feature que permita al usuario configurar las 
+Después de una reunión de planificación, el product owner del proyecto y el equipo han consensuado que se desea añadir a la aplicación una feature que permita al usuario configurar las notificaciones que recibe en su aplicación móvil. 
 
 ### Añade una nueva feature al proyecto
 
