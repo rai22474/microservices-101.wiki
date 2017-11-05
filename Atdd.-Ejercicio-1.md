@@ -1,5 +1,3 @@
-# Ejercicio 1:
-
 ## Primera parte: Poner el proyecto a funcionar
 
 ### Consigue y compila el código del proyecto
