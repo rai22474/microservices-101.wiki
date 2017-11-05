@@ -66,7 +66,7 @@ Resultado:
 
 ## Segunda parte: Añadir una nueva característica al proyecto
 
-
+Después de una reunión de planificación, el product owner del proyecto y el equipo han consensuado que se desea añadir a la aplicación una feature que permita al usuario configurar las 
 
 ### Añade una nueva feature al proyecto
 
@@ -74,6 +74,7 @@ Resultado:
     Feature: Customer edits his settings
 
       As a customer,
+      In order to manage the notifications that application send to me
       I want to update my settings
 
       Scenario: a customer updates his notifications settings
@@ -81,14 +82,46 @@ Resultado:
           | id      | identityCard | name   | lastName  | email                           | phone     | avatar  |
           | abcdefg | 79986535X    | Alfred | Hitchcock | alfred.hitchcock@indiscreet.com | 636561241 | potatoe |
         When the customer "79986535X" updates his notifications to:
-          | tooltips | alerts | news  | coinJars | pots  | moneyRequests | moneyOrders |
-          | false    | false  | false | false    | false | false         | false       |
+          | tooltips | alerts | news  | moneyRequests | moneyOrders |
+          | false    | false  | false | false         | false       |
         Then the response must be "NO_CONTENT"
         And the customer "79986535X" has his notifications updated to
-          | tooltips | alerts | news  | coinJars | pots  | moneyRequests | moneyOrders |
-          | false    | false  | false | false    | false | false         | false       |
+          | tooltips | alerts | news  | moneyRequests | moneyOrders |
+          | false    | false  | false | false         | false       |
 
-1. `cd ./`Ve al directorio directorio
-Ejecuta en un terminal mvn clean test 
+1. `cd ./acceptance-test/src/test/resources/features/customers/`
+2. Crea nuevo fichero que se llame 'editSettings.feature'
+3. Copia la feature anterior dentro del fichero.
+4. Ejecuta `mvn clean test`
 
-Crea un fichero con nombre tal y copia  
+Resultado:
+
+
+    @When("^the customer \"([^\"]*)\" updates his notifications to:$")
+    public void the_customer_updates_his_notifications_to(String arg1, DataTable arg2) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        // For automatic transformation, change DataTable to one of
+        // List<YourType>, List<List<E>>, List<Map<K,V>> or Map<K,V>.
+        // E,K,V must be a scalar (String, Integer, Date, enum etc)
+       throw new PendingException(); 
+    }
+
+    @Then("^the customer \"([^\"]*)\" has his notifications updated to$")
+    public void the_customer_has_his_notifications_updated_to(String arg1, DataTable arg2) throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        // For automatic transformation, change DataTable to one of
+        // List<YourType>, List<List<E>>, List<Map<K,V>> or Map<K,V>.
+        // E,K,V must be a scalar (String, Integer, Date, enum etc)
+        throw new PendingException();
+    }
+...
+    Tests run: 785, Failures: 0, Errors: 0, Skipped: 20
+
+    [INFO] ------------------------------------------------------------------------
+    [INFO] BUILD SUCCESS
+    [INFO] ------------------------------------------------------------------------
+    [INFO] Total time: 14.072 s
+    [INFO] Finished at: 2017-11-05T15:36:34+01:00
+    [INFO] Final Memory: 21M/306M
+    [INFO] ------------------------------------------------------------------------
+
