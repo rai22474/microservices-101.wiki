@@ -64,30 +64,31 @@ Resultado:
     [INFO] Final Memory: 24M/314M
     [INFO] ------------------------------------------------------------------------
 
+## Segunda parte: Añadir una nueva característica al proyecto
+
+
+
 ### Añade una nueva feature al proyecto
 
-    Background:
+    @deleteCustomer
+    Feature: Customer edits his settings
+
+      As a customer,
+      I want to update my settings
+
+      Scenario: a customer updates his notifications settings
         Given a customers with the following data:
           | id      | identityCard | name   | lastName  | email                           | phone     | avatar  |
           | abcdefg | 79986535X    | Alfred | Hitchcock | alfred.hitchcock@indiscreet.com | 636561241 | potatoe |
+        When the customer "79986535X" updates his notifications to:
+          | tooltips | alerts | news  | coinJars | pots  | moneyRequests | moneyOrders |
+          | false    | false  | false | false    | false | false         | false       |
+        Then the response must be "NO_CONTENT"
+        And the customer "79986535X" has his notifications updated to
+          | tooltips | alerts | news  | coinJars | pots  | moneyRequests | moneyOrders |
+          | false    | false  | false | false    | false | false         | false       |
 
-      Scenario: Register a new person successfully
-        When a person is registered in the system with the following data:
-          | id                  | name | lastName | idCard    | email         | termsAndConditions | mobilePhone |
-          | 43r34t-rgertwe-rw43 | Bart | Simpson  | 50861048K | lmb@gmail.com | true               | 636589713   |
-        Then the response must be "CREATED"
-        And the response has links to
-          | link | api        | href   |
-          | self | ari-read | api/me |
-        And therefore, it exists a customer, identified by "43r34t-rgertwe-rw43" with the following data:
-          | name | lastName | idCard    | email         |
-          | Bart | Simpson  | 50861048K | lmb@gmail.com |
-        And the customer "50861048K" has a card with the following data:
-          | type | bankingServiceCardId | pan              | image            | name | lastName |
-          | tva  | 9afj98asdf           | 400000******2419 | virtual-card.png | Bart | Simpson  |
-
-
-Ve al directorio directorio
+1. `cd ./`Ve al directorio directorio
 Ejecuta en un terminal mvn clean test 
 
 Crea un fichero con nombre tal y copia  
