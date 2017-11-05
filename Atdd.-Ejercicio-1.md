@@ -1,6 +1,6 @@
-## Primera parte: Poner el proyecto a funcionar
+## Primera parte: Poner el proyecto a funcionar.
 
-### Consigue y compila el código del proyecto
+### Consigue y compila el código del proyecto.
 
 1. Fork del repositorio
 2. `git clone `
@@ -68,7 +68,7 @@ Resultado:
 
 Después de una reunión de planificación, el product owner del proyecto y el equipo han consensuado que se desea añadir a la aplicación una feature que permita al usuario configurar las notificaciones que recibe en su aplicación móvil. 
 
-### Añade una nueva feature al proyecto
+### Añade una nueva feature al proyecto.
 
     @deleteCustomer
     Feature: Customer edits his settings
@@ -95,7 +95,6 @@ Después de una reunión de planificación, el product owner del proyecto y el e
 4. Ejecuta `mvn clean test`
 
 Resultado:
-
 
     @When("^the customer \"([^\"]*)\" updates his notifications to:$")
     public void the_customer_updates_his_notifications_to(String arg1, DataTable arg2) throws Throwable {
@@ -125,7 +124,7 @@ Resultado:
     [INFO] Final Memory: 21M/306M
     [INFO] ------------------------------------------------------------------------
 
-### Implementa ...
+### Implementa el paso que satisface la prueba.
 
 En el paso anterior hemos observado que hay dos pasos que no están implementados para completar la característica:
 
@@ -193,8 +192,9 @@ Tests run: 784, Failures: 2, Errors: 0, Skipped: 17
 [INFO] Final Memory: 24M/317M
 ...
 ```
+La prueba debe fallar debido a que no hay ningún recurso que implemente el cambio de settings del usuario.
 
-### Implementa el recurso que completa la prueba
+### Implementa el recurso que cambia los settings.
 
 1. `cd src/main/java/io/ari/customers/resources`
 2. Crea un fichero `SettingsResource.java` 
