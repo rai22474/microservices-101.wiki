@@ -2,10 +2,12 @@
 
 El objetivo de este learning path es recorrer de una forma práctica algunos los aspectos de los aspectos más relevantes que influyen tener éxito a la hora de desarrollar una arquitectura de microservicios.
 
-...
+Este curso amplía [Herding microservices](https://www.youtube.com/playlist?list=PLfAoTEAPazb4eJflljcW8_Ld2Eclx7hOh).
+
+Se ha dividido el curso en las siguientes partes: 
 
 * Conceptos básicos
-* ATDD
+* [ATDD](https://github.com/rai22474/microservices-101/wiki/Atdd.-Ejercicio-1)
 * TDD
 * Containers. Docker
 * Infraestructura. Kubernetes
