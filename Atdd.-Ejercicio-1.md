@@ -233,9 +233,10 @@ public class SettingsResource {
 }
 ```
 
-4. `mvn clean package``
-5. `java -jar ./target/ari-0.1.0.jar´
-6. `mvn clean test`
+4. Para el servidor antiguo Ctrl-C
+5. `mvn clean package`
+6. `java -jar ./target/ari-0.1.0.jar`
+7. `mvn clean test`
 
 Resultado:
 
