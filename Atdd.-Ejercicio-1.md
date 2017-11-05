@@ -125,7 +125,7 @@ Resultado:
     [INFO] Final Memory: 21M/306M
     [INFO] ------------------------------------------------------------------------
 
-### Implementa la nueva feature en el proyecto
+### Implementa ...
 
 En el paso anterior hemos observado que hay dos pasos que no están implementados para completar la característica:
 
@@ -192,5 +192,45 @@ Tests run: 784, Failures: 2, Errors: 0, Skipped: 17
 [INFO] Finished at: 2017-11-05T16:17:55+01:00
 [INFO] Final Memory: 24M/317M
 ...
+```
+
+### Implementa el recurso que completa la prueba
+
+1. `cd src/main/java/io/ari/customers/resources`
+2. Crea un fichero `SettingsResource.java` 
+3. Copia el siguiente código
 
 ```
+package io.ari.customers.resources;
+
+import io.ari.customers.domain.Customer;
+import io.ari.customers.domain.repositories.CustomersRepository;
+import io.ari.customers.resources.assemblers.CustomerSettingsAssembler;
+import io.ari.repositories.exceptions.EntityNotFound;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("settings")
+public class SettingsResource {
+
+    @RequestMapping(method = RequestMethod.PUT)
+    public ResponseEntity updateSettings(@RequestHeader("x-customer-id") String customerId,
+                                         @RequestBody Map<String, Object> settings) throws EntityNotFound {
+        Customer customer = customerSettingsAssembler.convertDtoToExistingEntity(customerId, settings);
+        customersRepository.update(customerId, customer);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Autowired
+    private CustomersRepository customersRepository;
+
+    @Autowired
+    private CustomerSettingsAssembler customerSettingsAssembler;
+}
+```
+
+### Implementa el ...
