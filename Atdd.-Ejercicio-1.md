@@ -1,13 +1,15 @@
 # Ejercicio 1:
 
+## Primera parte: Poner el proyecto a funcionar
+
 ### Consigue y compila el código del proyecto
 
 1. Fork del repositorio
 2. `git clone `
 3. Abre un terminal en el directorio del proyecto.
-4. Ejecuta `mvn clean package`
+4. `mvn clean package`
     
-El resultado:
+Resultado:
 
     Tests run: 280, Failures: 0, Errors: 0, Skipped: 1
 
@@ -24,15 +26,46 @@ El resultado:
     [INFO] Final Memory: 34M/319M
     [INFO] ------------------------------------------------------------------------
 
-5. Ejecuta `java -jar ./target/ari-0.1.0.jar`
-6. Abre otro terminal y ejecuta `curl -i http://localhost:8080/heartbeat`
-7.
+### Ejecuta el servidor 
 
+Ejecuta `java -jar ./target/ari-0.1.0.jar`
 
+Resultado:
+     .   ____          _            __ _ _
+     /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+    ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+     \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+      '  |____| .__|_| |_|_| |_\__, | / / / /
+     =========|_|==============|___/=/_/_/_/
+     :: Spring Boot ::        (v1.4.3.RELEASE)
+
+Abre otro terminal y ejecuta `curl -i http://localhost:8080/heartbeat`
+
+Resultado:
+
+    HTTP/1.1 200 
+    X-Application-Context: application
+    Content-Length: 0
+    Date: Sun, 05 Nov 2017 12:38:17 GMT
+
+### Ejecuta las pruebas de aceptación
+
+1. `cd acceptance-test/`
+2. `mvn clean test`
+
+Resultado:
+
+    Tests run: 784, Failures: 0, Errors: 0, Skipped: 16
+
+    [INFO] ------------------------------------------------------------------------
+    [INFO] BUILD SUCCESS
+    [INFO] ------------------------------------------------------------------------
+    [INFO] Total time: 17.518 s
+    [INFO] Finished at: 2017-11-05T13:43:51+01:00
+    [INFO] Final Memory: 24M/314M
+    [INFO] ------------------------------------------------------------------------
 
 ### Añade una nueva feature al proyecto
-
-
 
     Background:
         Given a customers with the following data:
