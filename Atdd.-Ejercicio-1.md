@@ -29,6 +29,7 @@ Resultado:
 Ejecuta `java -jar ./target/ari-0.1.0.jar`
 
 Resultado:
+
      .   ____          _            __ _ _
      /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
     ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
