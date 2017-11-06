@@ -286,7 +286,7 @@ import static org.junit.Assert.assertTrue;
 
 public class ThenCustomerHasUpdatedSettings {
 
-   @And("^the customer \"([^\"]*)\" has his notifications updated to$")
+   @Then("^the customer \"([^\"]*)\" has his notifications updated to$")
    public void the_customer_has_his_settings_updated_to(String customerIdCard, List<Map<String, Object>> expectedData) {
        Map<String, Object> expectedSettings = expectedData.stream().findFirst().get();
 
