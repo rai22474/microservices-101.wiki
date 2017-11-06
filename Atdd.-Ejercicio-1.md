@@ -3,7 +3,7 @@
 ### Consigue y compila el código del proyecto.
 
 1. Fork del repositorio
-2. `git clone `
+2. `git clone https://github.com/rai22474/microservices-101.git`
 3. Abre un terminal en el directorio del proyecto.
 4. `mvn clean package`
     
