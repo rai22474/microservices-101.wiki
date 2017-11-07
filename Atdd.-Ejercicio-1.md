@@ -92,7 +92,8 @@ Después de una reunión de planificación, el product owner del proyecto y el e
 1. `cd ./acceptance-test/src/test/resources/features/customers/`
 2. Crea nuevo fichero que se llame 'editSettings.feature'
 3. Copia la feature anterior dentro del fichero.
-4. Ejecuta `mvn clean test`
+4. `cd ./acceptance-test/`
+5. Ejecuta `mvn clean test`
 
 Resultado:
 
@@ -235,7 +236,7 @@ public class SettingsResource {
 4. Para el servidor antiguo Ctrl-C
 5. `mvn clean package`
 6. `java -jar ./target/ari-0.1.0.jar`
-7. `cd acceptance-tests`
+7. `cd acceptance-test`
 8. `mvn clean test`
 
 Resultado:
@@ -261,13 +262,13 @@ Tests run: 280, Failures: 0, Errors: 0, Skipped: 1
 ```
 ### Implementa el paso Then de la prueba
 
-1. Crea un fichero `WhenCustomerEditsHisSettings.java` en el directorio `acceptance-test/src/test/java/stepdefinitions/customers`
+1. Crea un fichero `ThenCustomerHasUpdatedSettings.java` en el directorio `acceptance-test/src/test/java/stepdefinitions/customers`
 2. En el fichero `ThenCustomerHasUpdatedSettings.java` añade el siguiente código.
  
 ```
 package stepdefinitions.customers;
 
-import cucumber.api.java.en.And;
+import cucumber.api.java.en.Then;
 import io.ari.RestClient;
 import io.ari.RestJsonReader;
 import org.springframework.beans.factory.annotation.Autowired;
