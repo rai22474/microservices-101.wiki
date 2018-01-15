@@ -63,3 +63,6 @@ Resultado:
     [INFO] Final Memory: 24M/314M
     [INFO] ------------------------------------------------------------------------
 
+## Segunda parte: Reproducir y solucionar un bug
+
+## Tercera parte refactor: Refactorizar un método de una clase
