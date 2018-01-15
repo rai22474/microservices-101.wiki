@@ -5,7 +5,7 @@ Este curso amplía [Herding microservices](https://www.youtube.com/playlist?list
 Se ha dividido el curso en las siguientes partes: 
 
 * Conceptos básicos.
-* [ATDD](https://github.com/rai22474/microservices-101/wiki/Atdd.-Ejercicio-1).
+* [ATDD](https://github.com/rai22474/microservices-101/wiki/ATDD).
 * [TDD](https://github.com/rai22474/microservices-101/wiki/TDD).
 * Containers. Docker.
 * Infraestructura. Kubernetes.
