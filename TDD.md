@@ -1,4 +1,4 @@
-## Primera parte: Poner el proyecto a funcionar.
+## Primera parte: Hacer funcionar el proyecto.
 
 ### Consigue y compila el código del proyecto.
 
