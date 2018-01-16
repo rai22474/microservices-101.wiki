@@ -8,8 +8,9 @@ Se ha dividido el curso en las siguientes partes:
 * [ATDD](https://github.com/rai22474/microservices-101/wiki/ATDD).
 * [TDD](https://github.com/rai22474/microservices-101/wiki/TDD).
 * Containers. Docker.
-* Infraestructura. Kubernetes.
 * Continuous delivery.
+* Arquitectura evolutiva.
+* Infraestructura. Kubernetes.
 * Seguridad.
 * Bases de datos.
 * Event sourcing.
