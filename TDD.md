@@ -63,8 +63,6 @@ Resultado:
     [INFO] Final Memory: 24M/314M
     [INFO] ------------------------------------------------------------------------
 
-## Segunda parte: Crear pruebas para un método
+## Ejercicios:
 
-
-
-## Tercera parte refactor: Refactorizar un método de una clase
+* [Ejercicio 1.](https://github.com/rai22474/microservices-101/wiki/TDD-Ejercicio-1)
