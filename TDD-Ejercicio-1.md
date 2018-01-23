@@ -41,3 +41,13 @@ Tests run: 779, Failures: 2, Errors: 0, Skipped: 16
 [INFO] ------------------------------------------------------------------------
 ```
 
+* Abre la clase /Users/raimundoalegriallorente/Documents/workspace/microservices-101/src/main/java/io/ari/moneyRequests/domain/MoneyRequestBundle.java
+* Esta es la implementación actual del método calculateAmount:
+
+```
+public Money calculateAmount() {
+    return new Money(new BigDecimal("10.0"), "EUR");
+}
+```
+* Crear la clase MoneyRequestBundleTest.java en /Users/raimundoalegriallorente/Documents/workspace/microservices-101/test/main/java/io/ari/moneyRequests/domain
+* Implementar las pruebas necesarias para implementar el método.
