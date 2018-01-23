@@ -11,7 +11,7 @@ En la versión actual el método está implementado para devolver siempre 10 eur
    Scenario: Update an existing request draft
       Given a request draft with "10.0 EUR" to other customer with identifier "Y8197160C" with reason "the wedding 
          payment", created by the customer "79986535X"
-      When the customer "79986535X" updates the money request draft, requesting "10.0 EUR" to the customer 
+      When the customer "79986535X" updates the money request draft, requesting "200.0 EUR" to the customer 
       "Y8197160C" with reason "by the face"
       Then the response must be "OK"
       And the money request draft doesn't have any errors
