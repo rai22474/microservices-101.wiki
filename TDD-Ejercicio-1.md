@@ -49,5 +49,5 @@ public Money calculateAmount() {
     return new Money(new BigDecimal("10.0"), "EUR");
 }
 ```
-* Crear la clase MoneyRequestBundleTest.java en /Users/raimundoalegriallorente/Documents/workspace/microservices-101/test/main/java/io/ari/moneyRequests/domain
-* Implementar las pruebas necesarias para implementar el método.
+* Abrir la clase MoneyRequestBundleTest.java en ~/microservices-101/test/main/java/io/ari/moneyRequests/domain
+* Añadir las pruebas necesarias para hacer que las pruebas pasen.
